@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leif Haven Martinson</title>
+<script>
+var old = ["/work", "/about", "/writing"];
+var path = location.pathname.replace(/\/$/, "");
+if (path === "/portfolio") {
+  location.replace("https://www.figma.com/slides/HZqdDOeMukYhdfrQCrN90E");
+} else if (old.indexOf(path) !== -1) {
+  location.replace("/");
+}
+</script>
+</head>
+<body>
+<p>Not here. <a href="/">Leif Haven Martinson</a></p>
+</body>
+</html>
