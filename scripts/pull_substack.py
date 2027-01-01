@@ -2,7 +2,7 @@
 """Pull The Hidden Layer Substack RSS feed and bake latest posts into index.html.
 
 Replaces the block between <!-- POSTS:START --> and <!-- POSTS:END -->.
-With no posts, leaves the subscribe line. Exits 0 either way; the workflow
+With no posts, leaves the block empty. Exits 0 either way; the workflow
 commits only when index.html changed.
 """
 import html
@@ -42,10 +42,7 @@ def fetch_items():
 
 def render(items):
     if not items:
-        return (
-            '<p>Nothing at <a href="%s">The Hidden Layer</a> yet; '
-            "you can subscribe there.</p>" % SUBSTACK
-        )
+        return ""
     lines = [
         '<p>Writing at <a href="%s">The Hidden Layer</a>:</p>' % SUBSTACK,
         "<ul>",
