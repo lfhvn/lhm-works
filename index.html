@@ -90,7 +90,7 @@
     width:min(1120px,100%);
     z-index:1;
     pointer-events:none;
-    opacity:calc(var(--expand,0) * .62);
+    opacity:calc(.14 + var(--expand,0) * .64);
     background:linear-gradient(90deg,transparent 0,var(--bg) 24%,var(--bg) 76%,transparent 100%);
   }
   .strata .plane{fill:var(--plane-fill);stroke:none}
@@ -310,7 +310,10 @@
   var PLANES = 7, MARKED = 5, phase = 0.9;
   var CAM0 = -1.35, CAM1 = 4.45;
   var OFFSETS = [0, 14, -8, 18, -2, -14, 10];
-  var OPACITY = [0.62, 0.5, 0.55, 0.5, 0.55, 0.88, 0.5];
+  /* Readability tuning: gray planes sit well under the marked
+     slate-teal layer, which stays stronger so the flight endpoint
+     still reads; the paper veil behind the copy does the rest. */
+  var OPACITY = [0.44, 0.36, 0.4, 0.36, 0.4, 0.66, 0.36];
   var NODE_U = [0.3, 0.62, 0.45, 0.7, 0.35, 0.58, 0.42];
   var PEAK_U = [0.62, 0.3, 0.55, 0.38, 0.68, 0.58, 0.42];
 
@@ -443,7 +446,8 @@
     var farFade = clamp(1.12 - d * 0.11, 0.28, 1);
     var passFade = smooth((d + 0.45) / 0.8);
     var sizeFade = clamp(1.18 - 0.38 * (width / unit), 0.5, 1);
-    pl.alpha = Math.min(OPACITY[i] * farFade * passFade * sizeFade, 0.78);
+    pl.alpha = Math.min(OPACITY[i] * farFade * passFade * sizeFade,
+                        i === MARKED ? 0.58 : 0.45);
     pl.fillOpacity = 0.32 * (1 - near) + 0.05 + (i === MARKED ? 0.03 : 0);
   }
   function pt(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }
@@ -614,7 +618,7 @@
       pu.sq.setAttribute('height', size.toFixed(1));
       pu.sq.setAttribute('x', (pos.x - size / 2).toFixed(1));
       pu.sq.setAttribute('y', (pos.y - size / 2).toFixed(1));
-      pu.sq.setAttribute('opacity', (0.32 * Math.sin(f * Math.PI)).toFixed(3));
+      pu.sq.setAttribute('opacity', (0.22 * Math.sin(f * Math.PI)).toFixed(3));
     });
   }
 
