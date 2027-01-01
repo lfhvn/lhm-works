@@ -1,131 +1,639 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Leif Haven Martinson: Principal Product Designer at Meta. Poet and author." />
+<link rel="canonical" href="https://www.lhm.works/" />
+<meta property="og:title" content="Leif Haven Martinson" />
+<meta property="og:description" content="Leif Haven Martinson: Principal Product Designer at Meta. Poet and author." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.lhm.works/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <title>Leif Haven Martinson</title>
-<meta name="description" content="Leif Haven Martinson: Principal Product Designer at Meta. Poet and author.">
-<link rel="canonical" href="https://www.lhm.works/">
-<meta property="og:title" content="Leif Haven Martinson">
-<meta property="og:description" content="Leif Haven Martinson: Principal Product Designer at Meta. Poet and author.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.lhm.works/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{
-  --paper:#f4f4f1; --ink:#161616; --secondary:#5c5c58; --rule:#c9c9c2; --accent:#a84a38;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --paper:#161616; --ink:#e8e8e2; --secondary:#a3a39b; --rule:#3a3a36; --accent:#d08a76; }
-}
-*{box-sizing:border-box}
-body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family:Helvetica, Arial, system-ui, sans-serif;
-  font-size:17px; line-height:1.58;
-}
-main{max-width:764px; margin:0 auto; padding:52px 28px 110px;}
-svg.strata{display:block; width:100%; height:auto;}
-svg.strata polygon{fill:none; stroke:var(--ink); stroke-width:1;}
-svg.strata polygon.inner{stroke:var(--secondary); stroke-width:.6;}
-svg.strata polygon.accent{stroke:var(--accent);}
-svg.strata line.datum{stroke:var(--secondary); stroke-width:.6; stroke-dasharray:3 4;}
-svg.strata circle{fill:var(--ink);}
-svg.strata circle.accent{fill:var(--accent);}
-hr{border:0; border-top:1px solid var(--rule); margin:28px 0 36px;}
-h1{
-  font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size:42px; font-weight:400; letter-spacing:-.02em; line-height:1.15;
-  margin:0 0 32px;
-}
-p{margin:0 0 20px;}
-.lead{
-  font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size:13px; color:var(--secondary); margin:36px 0 12px;
-}
-ul{list-style:none; margin:0 0 20px; padding:0;}
-li{margin:0 0 10px; padding-left:22px; text-indent:-22px;}
-li::before{
-  content:"-"; color:var(--accent);
-  font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  display:inline-block; width:22px; text-indent:0;
-}
-a{color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;}
-a:hover{background:var(--ink); color:var(--paper); text-decoration:none;}
-.contact{
-  font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size:14px; border-top:1px solid var(--rule);
-  margin-top:48px; padding-top:20px;
-}
-@media (max-width:600px){
-  main{padding:32px 20px 80px;}
-  h1{font-size:31px;}
-}
+  :root{
+    --bg:#f4f4f1;
+    --ink:#3d3d39;
+    --ink-2:#6f6f67;
+    --rule:#d8d8d0;
+    --accent:rgba(62,92,102,.88);
+    --strata:rgba(58,58,54,.76);
+    --link-rule:rgba(61,61,57,.36);
+    --plane-fill:rgba(244,244,241,.52);
+    --expand:0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1d1b;
+      --ink:#d6d6cc;
+      --ink-2:#9c9c93;
+      --rule:#353531;
+      --accent:rgba(140,175,185,.88);
+      --strata:rgba(214,214,204,.7);
+      --link-rule:rgba(214,214,204,.34);
+      --plane-fill:rgba(29,29,27,.52);
+    }
+  }
+  *{box-sizing:border-box;border-radius:0 !important}
+  html{background:var(--bg)}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:18px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  main{
+    position:relative;
+    max-width:764px;
+    margin:0 auto;
+    padding:292px 28px 110px;
+  }
+  .lead, .contact{
+    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  /* Strata motif picked up from Hidden Layer: sedimentary layers that are
+     also topographic contours and neural network planes, precise thin
+     strokes, one marked layer. Accent here is slate teal, not rust.
+     The figure is a fixed full-viewport background layer behind the
+     copy; scrolling flies the camera forward and down through the
+     layers, each plane expanding past the edges and dissolving as it
+     passes (see the strata script). The veil is a soft paper wash
+     behind the text column that strengthens with flight depth,
+     keeping the copy legible without a visible box. */
+  figure.strata{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    margin:0;
+    overflow:hidden;
+    pointer-events:none;
+    color:var(--strata);
+  }
+  figure.strata svg{
+    display:block;
+    width:100%;
+    height:100%;
+  }
+  .veil{
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1120px,100%);
+    z-index:1;
+    pointer-events:none;
+    opacity:calc(var(--expand,0) * .62);
+    background:linear-gradient(90deg,transparent 0,var(--bg) 24%,var(--bg) 76%,transparent 100%);
+  }
+  .strata .plane{fill:var(--plane-fill);stroke:none}
+  .strata .sketch{fill:none;stroke:currentColor;stroke-linejoin:round}
+  .strata .inner{fill:none;stroke:currentColor;opacity:.12}
+  .strata .ring{fill:none;stroke:var(--strata);opacity:.3}
+  .strata .ring-accent{fill:none;stroke:var(--accent);opacity:.34}
+  .strata .drop{fill:none;stroke:var(--ink-2)}
+  .strata .accent{color:var(--accent)}
+  .strata .node{fill:var(--ink);opacity:.5}
+  .strata .node-accent{fill:var(--accent);opacity:.9}
+  .strata .pulse{fill:var(--accent)}
+  h1{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:clamp(28px,8.2vw,60px);
+    font-weight:500;
+    letter-spacing:-.02em;
+    line-height:1.05;
+    margin:0 0 34px;
+  }
+  p{margin:0 0 20px}
+  a{
+    color:var(--ink);
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-decoration-color:var(--link-rule);
+    text-underline-offset:3px;
+  }
+  a:visited{color:var(--ink)}
+  a:hover{background:var(--ink);color:var(--bg);text-decoration-color:transparent}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  ::selection{background:var(--ink);color:var(--bg)}
+  .lead{
+    font-size:13px;
+    letter-spacing:.02em;
+    color:var(--ink-2);
+    margin:46px 0 14px;
+  }
+  .after-list{margin-top:38px}
+  ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    font-size:16.5px;
+    line-height:1.58;
+  }
+  li{
+    position:relative;
+    padding-left:24px;
+    margin-bottom:9px;
+  }
+  li::before{
+    content:"-";
+    position:absolute;
+    left:2px;
+    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.85em;
+    color:var(--accent);
+  }
+  .contact{
+    font-size:14px;
+    color:var(--ink-2);
+    margin-top:64px;
+    padding-top:22px;
+    border-top:1px solid var(--rule);
+  }
+  .view{display:none;position:relative;z-index:2}
+  .view.active{display:block}
+  @media (max-width:819px){
+    main{padding-top:calc(26.18vw + 91px)}
+  }
+  @media (max-width:560px){
+    main{padding:calc(26.18vw + 64px) 20px 80px}
+    body{font-size:17.5px}
+    h1{margin-bottom:28px}
+    ul{font-size:16px}
+  }
+  /* Reduced motion: static contained figure at the top, scrolling
+     away with the page; no flight, no veil. */
+  @media (prefers-reduced-motion: reduce){
+    figure.strata{position:absolute;height:340px}
+    .veil{display:none}
+  }
+  /* Glasses: one 600x600 screen. Name, intro, and contact links only. */
 </style>
 </head>
 <body>
 <main>
-<svg class="strata" viewBox="0 0 720 196" aria-hidden="true" focusable="false">
-  <line class="datum" x1="66" y1="8" x2="66" y2="188"></line>
-  <line class="datum" x1="626" y1="8" x2="626" y2="188"></line>
-  <polygon points="90,18 640,6 676,34 126,48"></polygon>
-  <polygon class="inner" points="112,24 624,14 648,32 138,42"></polygon>
-  <polygon points="70,52 620,38 656,66 106,82"></polygon>
-  <polygon class="inner" points="92,58 604,46 628,64 118,76"></polygon>
-  <polygon points="110,86 660,72 692,100 142,116"></polygon>
-  <polygon class="accent" points="60,118 600,104 636,132 96,148"></polygon>
-  <polygon class="inner" points="82,124 584,112 608,130 108,142"></polygon>
-  <polygon points="100,150 640,136 674,164 134,180"></polygon>
-  <polygon points="76,176 560,164 590,188 106,196"></polygon>
-  <circle cx="66" cy="40" r="2.5"></circle>
-  <circle cx="626" cy="60" r="2.5"></circle>
-  <circle class="accent" cx="630" cy="105" r="3"></circle>
-</svg>
-<hr>
-<h1>Leif Haven Martinson</h1>
 
-<p>I'm a Principal Product Designer at Meta, moving from AI on wearables to agent-human and agent-agent collaboration, multiplayer and multimodal.</p>
+<div class="veil" aria-hidden="true"></div>
 
-<p>Before that, I did model design for Muse on Ray-Ban Meta and Meta Ray-Ban Display: prompts, behavior specs, graders and evals. Earlier I managed design for Meta's AI platforms, including Wit.ai, and before that I was the first design hire for assistant experiences on Portal and Quest.</p>
+<div class="view" data-view="home">
 
-<p>Before design I published poetry and fiction as Leif Haven, including <em>Arcane Rituals from the Future</em> (2016), <em>The Joy of Pain</em> (2016), <em>Japanese Red Leaf Maple</em>, and <em>Translator's Note</em>. I direct <a href="https://hidden-layer.com">Hidden Layer</a>, an independent AI research lab.</p>
+  <figure class="strata" data-strata="hero" aria-hidden="true"></figure>
 
-<!-- POSTS:START -->
+  <h1>Leif Haven Martinson</h1>
+
+  <p>I'm a Principal Product Designer at Meta, moving from AI on wearables to agent-human and agent-agent collaboration, multiplayer and multimodal.</p>
+
+  <p>Before that, I did model design for Muse on Ray-Ban Meta and Meta Ray-Ban Display: prompts, behavior specs, graders and evals. Earlier I managed design for Meta's AI platforms, including Wit.ai, and before that I was the first design hire for assistant experiences on Portal and Quest.</p>
+
+  <p>Before design I published poetry and fiction as Leif Haven, including <em>Arcane Rituals from the Future</em> (2016), <em>The Joy of Pain</em> (2016), <em>Japanese Red Leaf Maple</em>, and <em>Translator's Note</em>. I direct <a href="https://hidden-layer.com">Hidden Layer</a>, an independent AI research lab.</p>
+
+  <!-- POSTS:START -->
 <p>Nothing at <a href="https://readthehiddenlayer.substack.com/">The Hidden Layer</a> yet; you can subscribe there.</p>
 <!-- POSTS:END -->
 
-<p class="lead">Some of that work, in more detail:</p>
-<ul>
-  <li><a href="https://www.figma.com/slides/HZqdDOeMukYhdfrQCrN90E?node-id=1-220">AI Phone Call</a>: talking to an AI like a phone call, not a walkie-talkie.</li>
-  <li><a href="https://www.figma.com/slides/HZqdDOeMukYhdfrQCrN90E?node-id=1-640">Live AI on Display</a>: making an AI's awareness legible to the wearer and everyone else in the room.</li>
-  <li><a href="https://www.figma.com/slides/HZqdDOeMukYhdfrQCrN90E?node-id=136-9">Designing &amp; Evaluating Agentic AI on Wearables</a>: turning design judgment about a model into something measurable.</li>
-</ul>
+  <p class="lead">Some of that work, in more detail:</p>
+  <ul>
+    <li><a href="https://www.figma.com/slides/HZqdDOeMukYhdfrQCrN90E?node-id=1-220">AI Phone Call</a>: talking to an AI like a phone call, not a walkie-talkie.</li>
+    <li><a href="https://www.figma.com/slides/HZqdDOeMukYhdfrQCrN90E?node-id=1-640">Live AI on Display</a>: making an AI's awareness legible to the wearer and everyone else in the room.</li>
+    <li><a href="https://www.figma.com/slides/HZqdDOeMukYhdfrQCrN90E?node-id=136-9">Designing &amp; Evaluating Agentic AI on Wearables</a>: turning design judgment about a model into something measurable.</li>
+  </ul>
 
-<p class="lead">Products I've worked on have won:</p>
-<ul>
-  <li>Meta Ray-Ban Display: <a href="https://www.linkedin.com/posts/maciejlazarewicz_meta-ray-ban-display-the-best-inventions-activity-7382974820226957312-OVaQ">TIME Best Inventions of 2025</a> (Wearable Technology).</li>
-  <li>Oakley Meta Vanguard: <a href="https://ifdesign.com/en/winner-ranking/project/oakley-meta-vanguard/760859">iF Design Award 2026</a>.</li>
-  <li>Ray-Ban Meta smart glasses: <a href="https://www.essilorluxottica.com/en/newsroom/stories/if-design-awards-2024/">iF Design Award 2024 Gold</a> (Leisure/Smart eyewear) and an iF award for the human interface (UX), <a href="https://www.red-dot.org/project/ray-ban-meta-smart-glasses-70852">three Red Dot Product Design Awards 2024</a> (glasses, charging case, sustainable packaging), IDEA Gold 2024, and the SILMO d'Or 2024 for technological innovation in connected eyewear.</li>
-  <li>Meta Quest 3: <a href="https://designawards.core77.com/Consumer-Technology/130135">Core77 Design Awards 2024</a>, Consumer Technology winner.</li>
-  <li>Meta Quest Pro: <a href="https://designawards.core77.com/Gaming-Accessories/121460/Meta-Quest-Pro">Core77 Design Awards 2023</a>, Gaming Accessories winner.</li>
-  <li>Oculus Quest: <a href="http://www.peterbristol.net/information/">TIME Best Inventions of 2019 and VR Awards VR Hardware of the Year 2019</a>.</li>
-  <li>Portal Story Time: <a href="https://www.oneclub.org/awards/theoneshow/-award/36605/story-time-on-portal/">One Show 2020 Merit</a>, Branded Entertainment.</li>
-</ul>
+  <p class="lead">Products I've worked on have won:</p>
+  <ul>
+    <li>Meta Ray-Ban Display: <a href="https://www.linkedin.com/posts/maciejlazarewicz_meta-ray-ban-display-the-best-inventions-activity-7382974820226957312-OVaQ">TIME Best Inventions of 2025</a> (Wearable Technology).</li>
+    <li>Oakley Meta Vanguard: <a href="https://ifdesign.com/en/winner-ranking/project/oakley-meta-vanguard/760859">iF Design Award 2026</a>.</li>
+    <li>Ray-Ban Meta smart glasses: <a href="https://www.essilorluxottica.com/en/newsroom/stories/if-design-awards-2024/">iF Design Award 2024 Gold</a> (Leisure/Smart eyewear) and an iF award for the human interface (UX), <a href="https://www.red-dot.org/project/ray-ban-meta-smart-glasses-70852">three Red Dot Product Design Awards 2024</a> (glasses, charging case, sustainable packaging), IDEA Gold 2024, and the SILMO d'Or 2024 for technological innovation in connected eyewear.</li>
+    <li>Meta Quest Pro: <a href="https://designawards.core77.com/Gaming-Accessories/121460/Meta-Quest-Pro">Core77 Design Awards 2023</a>, Gaming Accessories winner.</li>
+    <li>Oculus Quest: <a href="http://www.peterbristol.net/information/">TIME Best Inventions of 2019 and VR Awards VR Hardware of the Year 2019</a>.</li>
+    <li>Portal Story Time: <a href="https://www.oneclub.org/awards/theoneshow/-award/36605/story-time-on-portal/">One Show 2020 Merit</a>, Branded Entertainment.</li>
+  </ul>
 
-<p>Personally, I won the <a href="http://www.journal1913.org/publications/arcane-rituals-from-the-future/">1913 First Book Prize</a>, selected by Claudia Rankine, for <em>Arcane Rituals from the Future</em> (1913 Press, 2016).</p>
+  <p class="after-list">Personally, I won the <a href="http://www.journal1913.org/publications/arcane-rituals-from-the-future/">1913 First Book Prize</a>, selected by Claudia Rankine, for <em>Arcane Rituals from the Future</em> (1913 Press, 2016).</p>
 
-<p>Patents: inventor on two granted U.S. patents and eight published U.S. patent applications on assistant interaction (<a href="https://patents.justia.com/inventor/leif-haven-martinson">full inventor listing</a>). Selected:</p>
-<ul>
-  <li><a href="https://patents.google.com/patent/US12131733B2/en">Active Listening for Assistant Systems, US12131733B2, granted 2024</a></li>
-  <li><a href="https://patents.google.com/patent/US11563706B2/en">Context-Aware Rendering of Media Contents for Assistant Systems, US11563706B2, granted 2023</a></li>
-  <li><a href="https://patents.google.com/patent/US20260377451A1/en">Switching Between Audible and Silent Conversational Interactions with an AI Assistant, US20260377451A1, application published 2026</a></li>
-  <li><a href="https://patents.google.com/patent/US20260178627A1/en">Artificial Intelligence Character Interaction Model, US20260178627A1, application published 2026</a></li>
-  <li><a href="https://patents.google.com/patent/US20260087801A1/en">Conversational Interactions with an AI Assistant (smart glasses), US20260087801A1, application published 2026</a></li>
-  <li><a href="https://patents.google.com/patent/US20220269870A1/en">Readout of Communication Content with Non-Latin or Non-Parsable Items, US20220269870A1, application published 2022</a></li>
-  <li><a href="https://patents.google.com/patent/US20220199079A1/en">User Experiences on Smart Assistant Systems, US20220199079A1, application published 2022</a></li>
-</ul>
+  <p class="after-list">Patents: inventor on two granted U.S. patents and eight published U.S. patent applications on human-AI interaction (<a href="https://patents.justia.com/inventor/leif-haven-martinson">full inventor listing</a>). Selected:</p>
+  <ul>
+    <li><a href="https://patents.google.com/patent/US12131733B2/en">Active Listening for Assistant Systems</a>, US12131733B2, granted 2024</li>
+    <li><a href="https://patents.google.com/patent/US11563706B2/en">Context-Aware Rendering of Media Contents for Assistant Systems</a>, US11563706B2, granted 2023</li>
+    <li><a href="https://patents.google.com/patent/US20260377451A1/en">Switching Between Audible and Silent Conversational Interactions with an AI Assistant</a>, US20260377451A1, application published 2026</li>
+    <li><a href="https://patents.google.com/patent/US20260178627A1/en">Artificial Intelligence Character Interaction Model</a>, US20260178627A1, application published 2026</li>
+    <li><a href="https://patents.google.com/patent/US20260087801A1/en">Conversational Interactions with an AI Assistant (smart glasses)</a>, US20260087801A1, application published 2026</li>
+    <li><a href="https://patents.google.com/patent/US20220269870A1/en">Readout of Communication Content with Non-Latin or Non-Parsable Items</a>, US20220269870A1, application published 2022</li>
+    <li><a href="https://patents.google.com/patent/US20220199079A1/en">User Experiences on Smart Assistant Systems</a>, US20220199079A1, application published 2022</li>
+  </ul>
 
-<p class="contact"><a href="mailto:leif.haven@gmail.com">Email</a> / <a href="https://www.linkedin.com/in/leifhavenmartinson/">LinkedIn</a> / <a href="https://github.com/lfhvn">GitHub</a></p>
+  <p class="contact"><a href="mailto:leif.haven@gmail.com">Email</a> / <a href="https://www.linkedin.com/in/leifhavenmartinson/">LinkedIn</a> / <a href="https://github.com/lfhvn">GitHub</a></p>
+</div>
+
 </main>
+<script>
+(function(){
+  var routes = {
+    "": "home",
+    "/": "home",
+    "/work": "home",
+    "/portfolio": "home",
+    "/writing": "home",
+    "/about": "home"
+  };
+  var titles = {
+    "home": "Leif Haven Martinson"
+  };
+  function render(){
+    var path = location.hash.replace(/^#/, "");
+    var view = routes[path] || "home";
+    document.querySelectorAll(".view").forEach(function(el){
+      el.classList.toggle("active", el.getAttribute("data-view") === view);
+    });
+    document.title = titles[view];
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  /* Strata motif, after Hidden Layer, as a flight: the stack is a
+     fixed full-viewport background layer behind the text, and
+     scrolling flies the camera forward and slightly down through
+     the layers. Each of the seven planes sits at a fixed depth
+     (z = its index; the slate-teal marked layer is z = 5, second
+     deepest). Scroll progress moves the camera from z = -1.35 to
+     z = 4.45, so planes 0 to 4 pass the camera one by one across
+     the page and the flight ends just short of the marked layer,
+     which fills the frame, with one faint layer still beyond it.
+     Scrolling back up flies backward; everything is a pure
+     function of camera depth, frame-smoothed.
+
+     Depth cueing is continuous perspective. For a plane at
+     relative depth d = z - camera: width is proportional to
+     1 / (d + 0.72), so distant planes are small and pulled toward
+     the vanishing point (vertical stack offsets attenuate with d
+     and converge further as the flight proceeds), while a plane
+     approaching the camera grows past the viewport edges, its
+     trapezoid opens up (top edge shorter than bottom, sides
+     angling toward the horizon), and it sweeps downward as the
+     camera descends through it. Alpha fades in from the distance,
+     peaks just before the pass, then dissolves as the plane
+     expands past the edges; a size-based cap keeps huge near
+     planes from overpowering the copy, on top of the paper veil
+     behind the text column. Terrain undulation and the peak bump
+     on each plane grow with nearness and with overall descent, so
+     boundaries wave more and peaks rise toward the camera the
+     deeper the flight goes; contour rings on every plane expand
+     outward past the edges as their plane passes. Nodes,
+     connections between peaks, and pulses travelling into the
+     depth all ride their planes, so parallax rates differ by
+     depth. Idle motion is a barely-there camera breath and drift.
+     Lines stay clean: precise thin strokes, continuous smooth
+     boundaries, no ghost traces. One slate-teal marked layer is
+     the only accent.
+
+     Progress comes from the main element's bounding rect against
+     total page scroll, which works whether the window or an inner
+     container scrolls (the preview panel scrolls an inner
+     container, so window.scrollY never moves there). Reduced
+     motion gets the static contained figure at the top, scrolling
+     away with the page. */
+  var fig = document.querySelector('[data-strata]');
+  if(!fig) return;
+  var main = document.querySelector('main');
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PLANES = 7, MARKED = 5, phase = 0.9;
+  var CAM0 = -1.35, CAM1 = 4.45;
+  var OFFSETS = [0, 14, -8, 18, -2, -14, 10];
+  var OPACITY = [0.62, 0.5, 0.55, 0.5, 0.55, 0.88, 0.5];
+  var NODE_U = [0.3, 0.62, 0.45, 0.7, 0.35, 0.58, 0.42];
+  var PEAK_U = [0.62, 0.3, 0.55, 0.38, 0.68, 0.58, 0.42];
+
+  function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+  function clamp01(x){ return clamp(x, 0, 1); }
+  function mix(a, b, f){ return a + (b - a) * f; }
+  function smooth(x){ x = clamp01(x); return x * x * (3 - 2 * x); }
+
+  var mainHomeTop = main.getBoundingClientRect().top;
+  window.addEventListener('resize', function(){
+    var top = main.getBoundingClientRect().top;
+    if(top > mainHomeTop - 4) mainHomeTop = top;
+    if(reduced) draw(0);
+  });
+
+  /* The flight spans about 97 percent of the page scroll. Easing
+     blends linear with smoothstep: a gentle departure, steady
+     passes through the middle, and a slow settle as the marked
+     layer looms at the end. */
+  function scrollTarget(){
+    var total = main.offsetHeight - window.innerHeight;
+    if(total <= 0) return 0;
+    var travelled = mainHomeTop - main.getBoundingClientRect().top;
+    var p = clamp01(travelled / (total * 0.97));
+    return 0.3 * p + 0.7 * smooth(p);
+  }
+  var scrollP = reduced ? 0 : scrollTarget();
+
+  function el(name, attrs){
+    var n = document.createElementNS(SVGNS, name);
+    for(var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  var svg = el('svg', {role:'presentation', focusable:'false', preserveAspectRatio:'none'});
+  var inst = {planes:[], drops:[], pulses:[]};
+
+  for(var d = 0; d < PLANES - 1; d++){
+    var drop = el('path', {'class':'drop', d:'', 'stroke-width':0.7});
+    svg.appendChild(drop);
+    inst.drops.push({path:drop, from:d});
+  }
+  for(var i = 0; i < PLANES; i++){
+    var g = el('g', {opacity:0});
+    if(i === MARKED) g.setAttribute('class','accent');
+    var poly = el('polygon', {'class':'plane', points:''});
+    g.appendChild(poly);
+    var laminae = [];
+    for(var l = 0; l < 2; l++){
+      var lam = el('polyline', {'class':'inner', points:'', 'stroke-width':0.6});
+      g.appendChild(lam);
+      laminae.push(lam);
+    }
+    var rings = [];
+    var ringCount = i === MARKED ? 3 : 2;
+    for(var r = 0; r < ringCount; r++){
+      var ring = el('path', {
+        'class': i === MARKED ? 'ring-accent' : 'ring', d:'', 'stroke-width':0.65
+      });
+      g.appendChild(ring);
+      rings.push(ring);
+    }
+    var sketch = el('path', {'class':'sketch', d:'', 'stroke-width':0.8});
+    g.appendChild(sketch);
+    var edgeNode = el('rect', {'class':'node', width:3, height:3, x:0, y:0});
+    g.appendChild(edgeNode);
+    var peakNode = el('rect', {
+      'class': i === MARKED ? 'node-accent' : 'node', width:4, height:4, x:0, y:0
+    });
+    g.appendChild(peakNode);
+    svg.appendChild(g);
+    inst.planes.push({
+      g:g, poly:poly, laminae:laminae, rings:rings, sketch:sketch,
+      edgeNode:edgeNode, peakNode:peakNode, i:i,
+      corners:null, peakPoint:null, alpha:0, near:0, d:99, planeH:0, width:0
+    });
+  }
+  for(var p = 0; p < 2; p++){
+    var psq = el('rect', {'class':'pulse', width:3, height:3, x:0, y:0});
+    svg.appendChild(psq);
+    inst.pulses.push({sq:psq, base:p / 2});
+  }
+  fig.appendChild(svg);
+  var orderKey = '';
+
+  /* Per-plane flight state from relative depth d. Width follows
+     1.155 / (d + 0.72) of a reference unit (viewport width capped
+     at 980px): about 0.56 units for the nearest plane at rest,
+     0.91 for the marked layer at the end of the flight, and past
+     1.55 units (beyond the viewport edges) as a plane passes.
+     Nearness near = 1 - d / 2.2 drives the trapezoid opening,
+     undulation growth, ring expansion, and stroke weight. */
+  function layerState(pl, t, p, cam){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var padX = vw <= 560 ? 20 : 28;
+    var colW = Math.min(764, vw);
+    var s = (colW - 2 * padX) / 764;
+    var unit = Math.min(vw, 980);
+    var i = pl.i;
+    var d = i - cam;
+    var near = clamp01(1 - d / 2.2);
+    var width = unit * 1.155 / Math.max(d + 0.722, 0.34);
+    var planeH = width * (0.09 + 0.14 * near)
+               * (1 + 0.02 * Math.sin(t * 0.04 + i * 1.15 + phase));
+    var vpX = vw / 2 + mix(26 * s, vw * 0.015, p);
+    var vpY = mix(168 * s, vh * 0.46, smooth(p));
+    var atten = clamp(1.6 / Math.max(d + 0.6, 0.35), 0.5, 1.15);
+    var stackOff = (i - 2.4) * 34 * s * atten * (1 - 0.55 * p);
+    var passDrop = vh * 0.30 * smooth((0.85 - d) / 1.3);
+    var passShift = (i % 2 ? 1 : -1) * vw * 0.03 * smooth((0.6 - d) / 1.05);
+    var cx = vpX + OFFSETS[i] * mix(s, 1.4, near) + passShift
+           + Math.sin(t * 0.05 + i * 0.85 + phase) * (2 + 5 * near);
+    var cy = vpY + stackOff + passDrop
+           + Math.sin(t * 0.045 + i * 0.7 + phase) * (1.5 + 2.5 * near);
+    var conv = 0.05 + 0.20 * near;
+    var topW = width * (1 - conv);
+    var botW = width * (1 + conv * 0.7);
+    var skewX = width * 0.14 * (1 - 0.4 * near);
+    var ccx = cx - skewX / 2;
+    pl.corners = [
+      {x:ccx - topW / 2, y:cy - planeH / 2},
+      {x:ccx + topW / 2, y:cy - planeH / 2},
+      {x:ccx + botW / 2 + skewX, y:cy + planeH / 2},
+      {x:ccx - botW / 2 + skewX, y:cy + planeH / 2}
+    ];
+    pl.d = d;
+    pl.near = near;
+    pl.width = width;
+    pl.planeH = planeH;
+    var farFade = clamp(1.12 - d * 0.11, 0.28, 1);
+    var passFade = smooth((d + 0.45) / 0.8);
+    var sizeFade = clamp(1.18 - 0.38 * (width / unit), 0.5, 1);
+    pl.alpha = Math.min(OPACITY[i] * farFade * passFade * sizeFade, 0.78);
+    pl.fillOpacity = 0.32 * (1 - near) + 0.05 + (i === MARKED ? 0.03 : 0);
+  }
+  function pt(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }
+  function lerp(a, b, f){ return {x:a.x + (b.x - a.x) * f, y:a.y + (b.y - a.y) * f}; }
+
+  /* Terrain point on a plane. One shared undulation, phase-shifted
+     per layer so boundaries echo through the depth; amplitude and
+     a third harmonic grow with nearness and overall descent, and
+     a gaussian peak at the plane's peak position rises toward the
+     camera as the plane approaches. */
+  function pointOnPlane(pl, u, v, t, p){
+    var c = pl.corners;
+    var pos = lerp(lerp(c[0], c[1], u), lerp(c[3], c[2], u), v);
+    var taper = Math.pow(Math.sin(Math.PI * clamp01(u)), 0.7);
+    var amp = pl.planeH * (0.06 + 0.20 * pl.near + 0.06 * p);
+    pos.y += amp * taper * (
+      0.7 * Math.sin(6.283 * 1.15 * u + phase + pl.i * 0.45 + t * 0.018) +
+      0.3 * Math.sin(6.283 * 2.3 * u + phase * 1.7 - pl.i * 0.3 - t * 0.011) +
+      0.18 * pl.near * Math.sin(6.283 * 3.7 * u + phase * 0.6 + pl.i * 0.8 + t * 0.014)
+    );
+    var du = u - PEAK_U[pl.i];
+    pos.y -= pl.planeH * (0.03 + 0.42 * pl.near * pl.near)
+           * Math.exp(-(du * du) / 0.0128)
+           * (1 - 0.45 * clamp01(v));
+    return pos;
+  }
+
+  /* A plane outline as one continuous precise stroke: long edges
+     follow the terrain, short edges bow very slightly, corners
+     close. No gaps, no jitter, no ghost trace. */
+  function outlinePath(pl, t, p){
+    var d = '', s, pos, v;
+    for(s = 0; s <= 28; s++){
+      pos = pointOnPlane(pl, s / 28, 0, t, p);
+      d += (s === 0 ? 'M' : 'L') + pt(pos);
+    }
+    for(s = 1; s <= 6; s++){
+      v = s / 6;
+      pos = lerp(pl.corners[1], pl.corners[2], v);
+      pos.x += Math.sin(Math.PI * v) * (2 + pl.width * 0.004);
+      d += 'L' + pt(pos);
+    }
+    for(s = 1; s <= 28; s++){
+      pos = pointOnPlane(pl, 1 - s / 28, 1, t, p);
+      d += 'L' + pt(pos);
+    }
+    for(s = 1; s < 6; s++){
+      v = 1 - s / 6;
+      pos = lerp(pl.corners[0], pl.corners[3], v);
+      pos.x -= Math.sin(Math.PI * v) * (2 + pl.width * 0.004);
+      d += 'L' + pt(pos);
+    }
+    return d + 'Z';
+  }
+
+  function draw(t){
+    var p = scrollP;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    svg.setAttribute('viewBox', '0 0 ' + vw + ' ' + (reduced ? 340 : vh));
+    document.documentElement.style.setProperty('--expand', clamp01(p * 1.15).toFixed(3));
+    /* Idle breath: a 14 second camera oscillation worth about two
+       hundredths of a layer spacing, easing off as the flight
+       deepens. Scroll position does the real flying. */
+    var cam = mix(CAM0, CAM1, p)
+            + (reduced ? 0 : 0.018 * Math.sin(t * 0.4488) * (1 - 0.5 * p));
+
+    inst.planes.forEach(function(pl){ layerState(pl, t, p, cam); });
+
+    /* Painter's order, far to near, so a passing plane sweeps over
+       the deeper ones. Re-append only when the order changes. */
+    var sorted = inst.planes.slice().sort(function(a, b){ return b.d - a.d; });
+    var key = sorted.map(function(pl){ return pl.i; }).join(',');
+    if(key !== orderKey){
+      orderKey = key;
+      sorted.forEach(function(pl){ svg.appendChild(pl.g); });
+      inst.pulses.forEach(function(pu){ svg.appendChild(pu.sq); });
+    }
+
+    inst.planes.forEach(function(pl){
+      if(pl.alpha < 0.008 || pl.d < -0.55){
+        pl.g.setAttribute('display', 'none');
+        pl.peakPoint = null;
+        return;
+      }
+      pl.g.removeAttribute('display');
+      pl.g.setAttribute('opacity', pl.alpha.toFixed(3));
+      pl.poly.setAttribute('points', pl.corners.map(pt).join(' '));
+      pl.poly.setAttribute('fill-opacity', pl.fillOpacity.toFixed(3));
+      pl.sketch.setAttribute('d', outlinePath(pl, t, p));
+      pl.sketch.setAttribute('stroke-width', (0.75 + 0.55 * pl.near).toFixed(2));
+      pl.laminae.forEach(function(lam, li){
+        var v = li === 0 ? 0.34 : 0.67;
+        var pts = [];
+        for(var s = 0; s <= 24; s++){
+          pts.push(pt(pointOnPlane(pl, 0.06 + 0.88 * (s / 24), v, t, p)));
+        }
+        lam.setAttribute('points', pts.join(' '));
+      });
+      /* Contour rings around the peak. Radii grow with the cube of
+         nearness, so rings sweep outward past the plane and the
+         viewport edges as the plane passes the camera. */
+      var uc = PEAK_U[pl.i] + 0.02 * Math.sin(t * 0.019 + phase + pl.i * 2.1);
+      var vc = 0.5 + 0.03 * Math.sin(t * 0.023 + phase * 1.3 + pl.i);
+      var ringGrow = 1 + 4.5 * Math.pow(pl.near, 3);
+      var ringGrowV = 1 + 2.8 * Math.pow(pl.near, 3);
+      pl.rings.forEach(function(ring, k){
+        var breathe = 1 + 0.04 * Math.sin(t * 0.035 + k * 0.8 + phase + pl.i);
+        var ru = (pl.i === MARKED ? 0.04 + k * 0.045 : 0.05 + k * 0.055) * ringGrow * breathe;
+        var rv = (pl.i === MARKED ? 0.18 + k * 0.16 : 0.22 + k * 0.2) * ringGrowV * breathe;
+        var d = '';
+        for(var s = 0; s <= 36; s++){
+          var th = (s / 36) * 6.283;
+          var wob = 1 + 0.045 * Math.sin(3 * th + pl.i * 1.7 + t * 0.02)
+                      + 0.025 * Math.sin(5 * th - pl.i - t * 0.014);
+          var pos = pointOnPlane(pl, uc + ru * wob * Math.cos(th),
+                                     vc + rv * wob * Math.sin(th), t, p);
+          d += (s === 0 ? 'M' : 'L') + pt(pos);
+        }
+        ring.setAttribute('d', d + 'Z');
+        ring.setAttribute('stroke-width', (0.65 + 0.45 * pl.near).toFixed(2));
+        ring.style.opacity = ((pl.i === MARKED ? 0.3 : 0.25) + 0.38 * pl.near).toFixed(3);
+      });
+      pl.peakPoint = pointOnPlane(pl, uc, vc, t, p);
+      var peakSize = 3 + 3.5 * pl.near;
+      pl.peakNode.setAttribute('width', peakSize.toFixed(1));
+      pl.peakNode.setAttribute('height', peakSize.toFixed(1));
+      pl.peakNode.setAttribute('x', (pl.peakPoint.x - peakSize / 2).toFixed(1));
+      pl.peakNode.setAttribute('y', (pl.peakPoint.y - peakSize / 2).toFixed(1));
+      var edge = pointOnPlane(pl, NODE_U[pl.i], 0, t, p);
+      var edgeSize = 2.5 + 3 * pl.near;
+      pl.edgeNode.setAttribute('width', edgeSize.toFixed(1));
+      pl.edgeNode.setAttribute('height', edgeSize.toFixed(1));
+      pl.edgeNode.setAttribute('x', (edge.x - edgeSize / 2).toFixed(1));
+      pl.edgeNode.setAttribute('y', (edge.y - edgeSize / 2).toFixed(1));
+    });
+
+    /* Connections between successive peaks: they stretch and
+       converge toward the vanishing point as the camera moves,
+       which is where the parallax reads most clearly. */
+    inst.drops.forEach(function(dr){
+      var a = inst.planes[dr.from], b = inst.planes[dr.from + 1];
+      if(!a.peakPoint || !b.peakPoint){
+        dr.path.setAttribute('display', 'none');
+        return;
+      }
+      dr.path.removeAttribute('display');
+      var mid = lerp(a.peakPoint, b.peakPoint, 0.5);
+      mid.x += Math.sin(t * 0.03 + dr.from * 1.31) * 3;
+      dr.path.setAttribute('d', 'M' + pt(a.peakPoint) + 'Q' + pt(mid) + ' ' + pt(b.peakPoint));
+      dr.path.setAttribute('opacity', (Math.min(a.alpha, b.alpha) * 0.35).toFixed(3));
+    });
+
+    /* Pulses travel from just ahead of the camera into the depth,
+       shrinking and fading as they recede between the peaks. */
+    inst.pulses.forEach(function(pu){
+      var f = (pu.base + t * 0.02) % 1;
+      var depthPos = cam + 0.5 + f * 2.2;
+      var i = Math.floor(depthPos);
+      if(reduced || i < 0 || i >= PLANES - 1 ||
+         !inst.planes[i].peakPoint || !inst.planes[i + 1].peakPoint){
+        pu.sq.setAttribute('display', 'none');
+        return;
+      }
+      pu.sq.removeAttribute('display');
+      var pos = lerp(inst.planes[i].peakPoint, inst.planes[i + 1].peakPoint, depthPos - i);
+      var size = 3.5 - 1.5 * f;
+      pu.sq.setAttribute('width', size.toFixed(1));
+      pu.sq.setAttribute('height', size.toFixed(1));
+      pu.sq.setAttribute('x', (pos.x - size / 2).toFixed(1));
+      pu.sq.setAttribute('y', (pos.y - size / 2).toFixed(1));
+      pu.sq.setAttribute('opacity', (0.32 * Math.sin(f * Math.PI)).toFixed(3));
+    });
+  }
+
+  draw(0);
+  if(!reduced){
+    var start = null;
+    function frame(now){
+      if(start === null) start = now;
+      var t = (now - start) / 1000;
+      var target = scrollTarget();
+      scrollP += (target - scrollP) * 0.075;
+      if(Math.abs(target - scrollP) < 0.0005) scrollP = target;
+      if(!document.hidden) draw(t);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
 </body>
 </html>
